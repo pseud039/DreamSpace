@@ -5,8 +5,10 @@ from app.utils.prompts import VISION_SYSTEM_PROMPT
 from app.utils.helpers import extract_json
 
 
-client = OpenAI(api_key=settings.openai_api_key)
-
+client = OpenAI(
+    api_key=settings.openai_api_key,
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+)
 
 def analyze_room_image(image_bytes: bytes) -> dict:
     """
